@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Number Checker",
+  "version": "2.0",
+  "description": "Read phone numbers from an open Google Sheet, check WhatsApp, and highlight results directly in the sheet.",
+  "permissions": ["tabs", "storage", "scripting", "downloads", "activeTab"],
+  "host_permissions": [
+    "https://wa.me/*",
+    "https://web.whatsapp.com/*",
+    "https://api.whatsapp.com/*",
+    "https://docs.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WA Checker"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*", "https://api.whatsapp.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://docs.google.com/spreadsheets/*"],
+      "js": ["sheets-content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

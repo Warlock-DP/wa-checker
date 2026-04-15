@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      width: 420px;
+      padding: 0;
+      background: #0f1117;
+      color: #e1e4e8;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1a1d27 0%, #252830 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .header h1 {
+      font-size: 16px; font-weight: 700; color: #fff;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .header h1 .icon {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+    }
+    .header p { font-size: 11px; color: #8b949e; margin-top: 4px; padding-left: 36px; }
+
+    /* Content */
+    .content { padding: 16px 20px; }
+
+    /* Section */
+    .section { margin-bottom: 16px; }
+    .section-label {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1.2px; color: #6e7681; margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 16px; border: none; border-radius: 8px;
+      font-size: 12px; font-weight: 600; font-family: 'Inter', sans-serif;
+      cursor: pointer; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-connect {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff; width: 100%;  justify-content: center; padding: 12px 16px;
+      font-size: 13px;
+    }
+    .btn-connect:hover { box-shadow: 0 4px 14px rgba(37,211,102,0.3); }
+
+    .btn-start { background: linear-gradient(135deg, #238636, #2ea043); color: #fff; }
+    .btn-start:hover { box-shadow: 0 4px 14px rgba(46,160,67,0.3); }
+
+    .btn-stop { background: linear-gradient(135deg, #da3633, #f85149); color: #fff; }
+    .btn-stop:hover { box-shadow: 0 4px 14px rgba(248,81,73,0.3); }
+
+    .btn-secondary { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
+    .btn-secondary:hover { background: #30363d; }
+
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Info box */
+    .info-box {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 14px 16px; font-size: 11px; color: #8b949e; line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .info-box .check-icon { color: #25D366; font-weight: 700; }
+    .info-box strong { color: #c9d1d9; }
+
+    /* Preview Table */
+    .preview {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      max-height: 180px; overflow-y: auto; scrollbar-width: thin;
+      scrollbar-color: #30363d transparent;
+    }
+    .preview::-webkit-scrollbar { width: 5px; }
+    .preview::-webkit-scrollbar-track { background: transparent; }
+    .preview::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+
+    .preview-empty {
+      padding: 24px 16px; text-align: center; color: #484f58; font-size: 12px;
+    }
+    .preview-empty .emoji { font-size: 22px; margin-bottom: 6px; }
+
+    .preview table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .preview th {
+      position: sticky; top: 0; background: #1c2128; color: #8b949e;
+      font-weight: 600; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.8px; padding: 8px 12px; text-align: left;
+      border-bottom: 1px solid #30363d;
+    }
+    .preview td {
+      padding: 7px 12px; border-bottom: 1px solid rgba(48,54,61,0.5); color: #c9d1d9;
+    }
+    .preview tr:last-child td { border-bottom: none; }
+
+    /* Status badges */
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 12px;
+      font-size: 10px; font-weight: 600;
+    }
+    .badge-pending { background: #30363d; color: #8b949e; }
+    .badge-yes { background: rgba(37,211,102,0.15); color: #25D366; }
+    .badge-no { background: rgba(248,81,73,0.15); color: #f85149; }
+    .badge-unknown { background: rgba(227,179,65,0.15); color: #e3b341; }
+    .badge-checking { background: rgba(56,139,253,0.15); color: #388bfd; }
+
+    /* Settings */
+    .settings-row { display: flex; gap: 12px; }
+    .setting { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .setting label { font-size: 10px; color: #8b949e; font-weight: 500; }
+    .setting input[type=number] {
+      background: #161b22; border: 1px solid #30363d; border-radius: 6px;
+      padding: 7px 10px; font-size: 12px; color: #e1e4e8;
+      font-family: 'Inter', sans-serif; outline: none; width: 100%;
+      transition: border-color 0.2s;
+    }
+    .setting input[type=number]:focus { border-color: #25D366; }
+
+    /* Status Bar */
+    .status-bar {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 12px 14px; font-size: 11px; line-height: 1.6; color: #8b949e;
+    }
+    .status-bar .status-line {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .status-bar .status-value { color: #c9d1d9; font-weight: 600; }
+    .status-bar .status-running { color: #25D366; }
+    .status-bar .status-idle { color: #8b949e; }
+
+    /* Progress bar */
+    .progress-wrap {
+      background: #21262d; border-radius: 6px; height: 6px;
+      margin-top: 8px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #25D366, #128C7E);
+      border-radius: 6px; transition: width 0.4s ease; width: 0%;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex; gap: 12px; margin-top: 12px;
+      font-size: 10px; color: #6e7681;
+    }
+    .legend-item { display: flex; align-items: center; gap: 4px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-green { background: #25D366; }
+    .dot-red { background: #f85149; }
+    .dot-yellow { background: #e3b341; }
+
+    /* Error text */
+    .error-text { color: #f85149; font-size: 11px; margin-top: 6px; display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>
+      <span class="icon">WA</span>
+      WhatsApp Number Checker
+    </h1>
+    <p>Read numbers from your open Google Sheet</p>
+  </div>
+
+  <div class="content">
+
+    <!-- Step 1: Read Sheet -->
+    <div class="section">
+      <div class="section-label">Step 1 - Load Numbers</div>
+      <div class="info-box">
+        Open your Google Sheet in another tab, then click the button below.
+        Your sheet should have <strong>Name</strong> in column A and <strong>Phone Number</strong> in column B (row 1 = header).
+      </div>
+      <button class="btn btn-connect" id="readSheetBtn">Read Open Google Sheet</button>
+
+      <!-- Worksheet selector -->
+      <div id="sheetSelector" style="display:none; margin-top: 10px;">
+        <label style="font-size:10px; color:#8b949e; font-weight:500; display:block; margin-bottom:4px;">Select Worksheet</label>
+        <div style="display:flex; gap:8px;">
+          <select id="sheetDropdown" style="
+            flex:1;
+            background:#161b22;
+            border:1px solid #30363d;
+            border-radius:8px;
+            padding:9px 12px;
+            font-size:12px;
+            color:#e1e4e8;
+            font-family:'Inter',sans-serif;
+            outline:none;
+            cursor:pointer;
+            appearance:none;
+            -webkit-appearance:none;
+            background-image:url('data:image/svg+xml;utf8,<svg fill=\&quot;%238b949e\&quot; viewBox=\&quot;0 0 24 24\&quot; xmlns=\&quot;http://www.w3.org/2000/svg\&quot;><path d=\&quot;M7 10l5 5 5-5z\&quot;/></svg>');
+            background-repeat:no-repeat;
+            background-position:right 10px center;
+            background-size:16px;
+            padding-right:32px;
+          ">
+          </select>
+          <button class="btn btn-start" id="loadSheetBtn" style="padding:9px 14px;">Load</button>
+        </div>
+      </div>
+
+      <div class="error-text" id="errorText"></div>
+    </div>
+
+    <!-- Preview -->
+    <div class="section">
+      <div class="section-label">Loaded Numbers (<span id="totalCount">0</span>)</div>
+      <div class="preview" id="preview">
+        <div class="preview-empty">
+          <div class="emoji">--</div>
+          Open a Google Sheet and click "Read" to load numbers
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="section">
+      <div class="section-label">Step 2 - Settings</div>
+      <div class="settings-row">
+        <div class="setting">
+          <label>Delay between checks (s)</label>
+          <input type="number" id="delay" value="7" min="4" max="30">
+        </div>
+        <div class="setting">
+          <label>Wait per page (s)</label>
+          <input type="number" id="wait" value="6" min="3" max="20">
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="section">
+      <div class="section-label">Step 3 - Check</div>
+      <div class="btn-row">
+        <button class="btn btn-start" id="startBtn">Start</button>
+        <button class="btn btn-stop" id="stopBtn">Stop</button>
+        <button class="btn btn-secondary" id="downloadBtn">Download CSV</button>
+        <button class="btn btn-secondary" id="showInSheetBtn">Show in Sheet</button>
+        <button class="btn btn-secondary" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="section">
+      <div class="status-bar">
+        <div class="status-line">
+          <span>Status</span>
+          <span class="status-value status-idle" id="statusText">Idle</span>
+        </div>
+        <div class="status-line">
+          <span>Progress</span>
+          <span class="status-value" id="progressText">0 / 0</span>
+        </div>
+        <div class="status-line">
+          <span>Current</span>
+          <span class="status-value" id="currentText">-</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot dot-green"></span> On WhatsApp</div>
+        <div class="legend-item"><span class="legend-dot dot-red"></span> Not Found</div>
+        <div class="legend-item"><span class="legend-dot dot-yellow"></span> Unknown</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
